@@ -1,0 +1,2473 @@
+
+/* =========================================================
+   HIRA'S PERSONAL WEBSITE — MODERN VINTAGE LIBRARY THEME
+   ========================================================= */
+
+/* 1. RESET AND COLOURS */
+:root {
+    --wood-dark: #302019;
+    --wood: #513526;
+    --wood-light: #76543b;
+    --gold: #b18a53;
+    --gold-light: #d7bd8e;
+    --cream: #f7f1e6;
+    --paper: #fffdf8;
+    --beige: #eee3d0;
+    --ink: #39291f;
+    --muted: #786653;
+    --line: #ddcbae;
+    --shadow: 0 12px 30px rgba(48, 32, 25, .11);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+
+    background-color: #e9dfce;
+    background-image:
+        linear-gradient(
+            rgba(247, 241, 230, 0.35),
+            rgba(247, 241, 230, 0.35)
+        ),
+        url("images/library theme.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+img {
+    max-width: 100%;
+}
+
+p {
+    color: #574536;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+a {
+    color: var(--wood-light);
+    transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+a:hover {
+    color: var(--gold);
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+h1 {
+    margin: 8px 0 25px;
+    color: var(--wood);
+    text-align: center;
+    font-size: clamp(27px, 4vw, 36px);
+    letter-spacing: .7px;
+}
+
+h2 {
+    color: var(--wood-light);
+    font-size: 24px;
+}
+
+h3 {
+    color: var(--wood-light);
+    font-size: 18px;
+}
+
+/* 2. HEADER AND BANNER */
+
+.website-header {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #76543d 0%, #513526 55%, #302019 100%);
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 5px 18px rgba(38, 25, 18, .22);
+}
+
+.website-header::before,
+.website-header::after {
+    position: absolute;
+    color: var(--gold-light);
+    font-size: 30px;
+    opacity: .45;
+    pointer-events: none;
+}
+
+.website-header::before {
+    content: "✦";
+    top: 25px;
+    left: 5%;
+}
+
+.website-header::after {
+    content: "✧";
+    right: 5%;
+    bottom: 22px;
+}
+
+.banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 170px;
+    margin: 0 auto;
+    padding: 8px 20px;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: 210px;
+    object-fit: contain;
+    object-position: center;
+    border: none;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .28));
+}
+
+/* 3. NAVIGATION */
+
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    width: 100%;
+    padding: 12px 18px;
+    background: linear-gradient(180deg, #76543d, #493126);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 4px 13px rgba(0, 0, 0, .17);
+}
+
+.navigation a {
+    display: inline-block;
+    padding: 8px 15px;
+    color: #f8efdf;
+    font-size: 13px;
+    letter-spacing: .35px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.navigation a:hover,
+.navigation a:focus {
+    color: #f5d79b;
+    background: rgba(255, 255, 255, .09);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+/* 4. MAIN PAGE CONTAINER */
+
+.main-content {
+    position: relative;
+    isolation: isolate;
+    width: min(1100px, 92%);
+    margin: 38px auto;
+    padding: clamp(22px, 4vw, 42px);
+    background: var(--cream);
+    border: 1px solid #d4c1a2;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.main-content::before {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    inset: 10px;
+    border: 1px solid #e6d9c4;
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+/* 5. INTRODUCTION AND SECTION BOXES */
+
+.welcome-text {
+    margin: 0 0 28px;
+    padding: 18px 22px;
+    color: #65513c;
+    text-align: center;
+    background: linear-gradient(110deg, #efe4d2, #f6eddf);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+}
+
+.about-box,
+.education-card,
+.hobby-section {
+    margin: 22px 0;
+    padding: clamp(18px, 3vw, 27px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 4px 13px rgba(60, 40, 25, .055);
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+.about-box:hover,
+.education-card:hover,
+.hobby-section:hover {
+    border-color: #c9ad7d;
+    box-shadow: 0 7px 19px rgba(60, 40, 25, .09);
+}
+
+.section-title {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    color: var(--wood);
+    font-size: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-title::after {
+    content: " ✦";
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.book-icon {
+    margin: 4px 0 8px;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+/* 6. HOMEPAGE PROFILE */
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 24px 0;
+    padding: 24px;
+    background: #f1e7d7;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.profile-image {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 150px;
+}
+
+.profile-image img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid #d5bd94;
+    border-radius: 50%;
+    box-shadow: 0 5px 13px rgba(0, 0, 0, .13);
+}
+
+.profile-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-text h2 {
+    margin-top: 0;
+    color: var(--wood);
+}
+
+.profile-text p {
+    text-align: left;
+}
+
+.read-more,
+.button,
+.slider-navigation a,
+.back-home a {
+    display: inline-block;
+    padding: 9px 17px;
+    color: #fff8e9;
+    text-decoration: none;
+    background: linear-gradient(135deg, #80613f, #493126);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    box-shadow: 0 3px 8px rgba(60, 40, 25, .12);
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+
+.read-more {
+    margin-top: 8px;
+}
+
+.read-more:hover,
+.button:hover,
+.slider-navigation a:hover,
+.back-home a:hover {
+    color: #f5d79b;
+    background: var(--wood-dark);
+    transform: translateY(-2px);
+}
+
+/* 7. GENERAL IMAGES */
+
+.content-image {
+    display: block;
+    width: min(100%, 420px);
+    max-height: 320px;
+    margin: 20px auto;
+    object-fit: contain;
+    border: 3px solid #e1d1b5;
+    border-radius: 7px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+}
+
+/* 8. TABLES */
+
+table,
+.about-table {
+    width: 100%;
+    margin: 18px auto;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border: 1px solid var(--line);
+}
+
+th {
+    width: 30%;
+    color: #fff8e9;
+    background: var(--wood-light);
+}
+
+td {
+    color: var(--ink);
+}
+
+tr:nth-child(even) td {
+    background: #f1e8d9;
+}
+
+tr:hover td {
+    background: #eee0c9;
+}
+
+/* 9. GENERAL CARD STYLES */
+
+.link-card,
+.card,
+.hobby-card,
+.reading-card,
+.drawing-card,
+.gallery-item {
+    min-width: 0;
+    padding: 19px;
+    color: var(--ink);
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: 7px;
+    box-shadow: 0 4px 11px rgba(60, 40, 25, .065);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.link-card:hover,
+.card:hover,
+.hobby-card:hover,
+.reading-card:hover,
+.drawing-card:hover,
+.gallery-item:hover {
+    border-color: var(--gold);
+    box-shadow: 0 9px 19px rgba(60, 40, 25, .13);
+    transform: translateY(-4px);
+}
+
+.link-card h3,
+.hobby-card h3,
+.reading-card h3,
+.drawing-card h3 {
+    margin: 9px 0;
+    color: var(--wood-light);
+}
+
+.link-card p,
+.hobby-card p,
+.reading-card p,
+.drawing-card p {
+    font-size: 14px;
+}
+
+.link-card ul {
+    display: inline-block;
+    padding-left: 20px;
+    text-align: left;
+    line-height: 1.9;
+}
+
+.link-card > a {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* 10. EDUCATION PAGE AND SLIDER */
+
+.education-card {
+    padding: 24px;
+}
+
+.education-slider {
+    display: flex;
+    gap: 18px;
+    width: 100%;
+    margin: 20px 0;
+    padding: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    background: #f2e9db;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.education-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 22px;
+    text-align: center;
+    scroll-snap-align: start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.education-slide h3 {
+    margin-top: 5px;
+}
+
+.education-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    height: 260px;
+    margin: 15px auto;
+    padding: 10px;
+    background: #f0e6d5;
+    border: 2px solid var(--line);
+    border-radius: 7px;
+}
+
+.education-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+.education-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 105px;
+    height: 105px;
+    margin: 15px auto;
+    padding: 8px;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+}
+
+.education-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border: none;
+    border-radius: 50%;
+}
+
+.slider-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    max-width: 400px;
+    margin: 22px auto 5px;
+}
+
+.slider-navigation span {
+    color: var(--wood-light);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.slider-instruction {
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* 11. FAMILY PAGE */
+
+.Father img,
+.Mother img,
+.Oldest.Sister img,
+.Second.Sister img,
+.Brother img {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: 150px;
+    margin: 10px auto;
+    object-fit: cover;
+    object-position: center;
+    background: #f0e6d5;
+    border: 3px solid var(--line);
+    border-radius: 7px;
+}
+
+.Family.picture {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 10px auto;
+    overflow: hidden;
+}
+
+.Family.picture img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 175px;
+    margin: 0 auto;
+    object-fit: cover;
+    object-position: center;
+    background: #f0e6d5;
+    border: 3px solid var(--line);
+    border-radius: 7px;
+}
+
+/* 12. FRIENDS PAGE — ANIS ADDED */
+
+.Nina, .Shu, .Amani, .Nadhirah, .Anis {
+    display: block;
+    width: 100%;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.Nina img,
+.Shu img,
+.Amani img,
+.Nadhirah img,
+.Anis img {
+    display: block;
+    width: 135px;
+    max-width: 100%;
+    height: 135px;
+    margin: 10px auto;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid var(--line);
+    border-radius: 50%;
+}
+
+/* 13. HOBBIES */
+
+.hobby-section {
+    padding: 24px;
+}
+
+.hobby-decoration {
+    margin: 15px 0;
+    color: var(--gold);
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 10px;
+}
+
+.hobby-example {
+    margin: 15px 0;
+    padding: 16px;
+    text-align: center;
+    background: #f2e9db;
+    border-radius: 7px;
+}
+
+.hobby-example-text {
+    text-align: left;
+}
+
+.hobby-card img,
+.reading-card img,
+.drawing-card img,
+.hobby-example img,
+.drawing-gallery img,
+.game-grid img,
+.music-grid img,
+.anime-grid img,
+.reading-grid img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 175px;
+    margin: 0 auto 13px;
+    object-fit: contain;
+    object-position: center;
+    background: #f0e6d5;
+    border: 2px solid var(--line);
+    border-radius: 6px;
+}
+
+.hobby-card a,
+.reading-card a {
+    color: var(--wood-light);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hobby-card a:hover,
+.reading-card a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+/* READING CATEGORY — UNCHANGED */
+
+.reading-category {
+    width: 100%;
+    margin: 25px 0;
+    padding: 22px;
+    background: #f2e9db;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.reading-category > h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.reading-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.reading-grid > .hobby-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.reading-grid > .hobby-card img {
+    width: 100%;
+    height: 190px;
+    margin: 0 auto 15px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.physical-books-grid > .reading-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.physical-books-grid .reading-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.physical-books-grid h4 {
+    color: var(--wood-light);
+    margin: 8px 0;
+}
+
+.physical-books-grid p {
+    margin-bottom: 0;
+}
+
+.reading-icon,
+.hobby-card-icon {
+    margin-bottom: 10px;
+    color: var(--gold);
+    font-size: 29px;
+}
+
+/* 14. GALLERY */
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 205px;
+    padding: 7px;
+    object-fit: contain;
+    background: #f0e6d5;
+    border: 2px solid var(--line);
+    border-radius: 7px;
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.gallery img:hover {
+    border-color: var(--gold);
+    transform: scale(1.025);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 210px;
+    object-fit: contain;
+    object-position: center;
+    background: #f0e6d5;
+    border-radius: 6px;
+}
+
+.gallery-item p {
+    margin: 10px 0 4px;
+    color: var(--wood-light);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 15. BACK TO HOMEPAGE */
+
+.back-home {
+    display: inline-block;
+    margin: 22px 0 5px;
+}
+
+.back-home a {
+    padding: 10px 20px;
+}
+
+/* 16. FOOTER */
+
+.footer {
+    width: 100%;
+    margin-top: 45px;
+    padding: 25px 15px;
+    text-align: center;
+    color: #f7eedc;
+    background: linear-gradient(135deg, #493126, #302019);
+    border-top: 4px solid var(--gold);
+}
+
+.footer h3 {
+    color: #ead9bd;
+}
+
+.footer p {
+    margin: 5px;
+    color: #e9dcc7;
+    font-size: 13px;
+}
+
+.footer a {
+    color: #d9bb83;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   17. CENTRE PICTURES AND CARDS
+   APPLIES TO OTHER SECTIONS ONLY
+   EXCLUDES FAMILY, EDUCATION AND READING
+   ========================================================= */
+
+.quick-links,
+.hobby-grid:not(.reading-grid),
+.game-grid,
+.music-grid,
+.drawing-gallery,
+.gallery-grid,
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    margin: 22px auto;
+}
+
+.quick-links > *,
+.hobby-grid:not(.reading-grid) > *,
+.game-grid > *,
+.music-grid > *,
+.drawing-gallery > *,
+.gallery-grid > *,
+.gallery > * {
+    flex: 0 1 280px;
+    width: 280px;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.quick-links img,
+.hobby-grid:not(.reading-grid) img,
+.game-grid img,
+.music-grid img,
+.drawing-gallery img,
+.gallery-grid img,
+.gallery img {
+    display: block;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    object-position: center;
+}
+
+.main-content > img:not(.education-photo img),
+.about-box > img,
+.hobby-section > img {
+    display: block;
+    max-width: 100%;
+    margin: 20px auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* 18. TABLET */
+
+@media screen and (max-width: 800px) {
+
+    .main-content {
+        width: 94%;
+        padding: 25px;
+    }
+
+    .banner {
+        min-height: 145px;
+    }
+
+    .banner img {
+        height: 175px;
+    }
+
+    .navigation {
+        gap: 4px;
+        padding: 10px;
+    }
+
+    .navigation a {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .quick-links > *,
+    .hobby-grid:not(.reading-grid) > *,
+    .game-grid > *,
+    .music-grid > *,
+    .drawing-gallery > *,
+    .gallery-grid > *,
+    .gallery > * {
+        flex-basis: 260px;
+        width: 260px;
+    }
+
+    .reading-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 19. MOBILE */
+
+@media screen and (max-width: 520px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .website-header::before,
+    .website-header::after {
+        display: none;
+    }
+
+    .banner {
+        min-height: 115px;
+        padding: 6px 10px;
+    }
+
+    .banner img {
+        height: 135px;
+    }
+
+    .navigation {
+        position: relative;
+        gap: 4px;
+        padding: 9px 5px;
+    }
+
+    .navigation a {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .main-content {
+        width: 94%;
+        margin: 18px auto;
+        padding: 18px;
+    }
+
+    .main-content::before {
+        display: none;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .welcome-text {
+        padding: 15px;
+    }
+
+    .about-box,
+    .education-card,
+    .hobby-section {
+        padding: 16px;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .profile-image,
+    .profile-image img {
+        width: 135px;
+        height: 135px;
+    }
+
+    .profile-image {
+        flex-basis: 135px;
+    }
+
+    .profile-text p {
+        text-align: center;
+    }
+
+    .education-slide {
+        padding: 14px;
+    }
+
+    .education-photo {
+        height: 205px;
+    }
+
+    .education-logo {
+    width: 90px;
+    height: 90px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+    .slider-navigation a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .Father img,
+    .Mother img,
+    .Oldest.Sister img,
+    .Second.Sister img,
+    .Brother img {
+        width: 135px;
+        height: 135px;
+    }
+
+    .Family.picture img {
+        height: 190px;
+    }
+
+    .hobby-card img,
+    .reading-card img,
+    .drawing-card img,
+    .hobby-example img,
+    .drawing-gallery img,
+    .game-grid img,
+    .music-grid img,
+    .anime-grid img,
+    .reading-grid img {
+        height: 190px;
+    }
+
+    .gallery-item img,
+    .gallery img {
+        height: 230px;
+    }
+
+    .reading-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .quick-links > *,
+    .hobby-grid:not(.reading-grid) > *,
+    .game-grid > *,
+    .music-grid > *,
+    .drawing-gallery > *,
+    .gallery-grid > *,
+    .gallery > * {
+        flex-basis: min(100%, 280px);
+        width: min(100%, 280px);
+    }
+
+    .reading-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table,
+    .about-table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
+
+/* 20. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* =========================================
+   HIRA'S LIBRARY WEBSITE
+   ADVANCED ANIMATION ADD-ON
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* SCROLL REVEAL */
+
+.library-motion-ready .scroll-reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    filter: blur(2px);
+    transition:
+        opacity 850ms cubic-bezier(.2,.7,.2,1),
+        transform 850ms cubic-bezier(.2,.7,.2,1),
+        filter 850ms ease;
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.library-motion-ready .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* BANNER ENTRANCE */
+
+.library-banner-entrance {
+    animation: libraryBannerEntrance 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes libraryBannerEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-22px) scale(.985);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* HEADING ENTRANCE */
+
+.library-heading-entrance {
+    animation: libraryHeadingEntrance 1.1s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: 180ms;
+}
+
+@keyframes libraryHeadingEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        letter-spacing: .16em;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: normal;
+    }
+}
+
+/* GOLDEN HEADING EFFECT */
+
+.main-content h1,
+.main-content h2,
+.section-title {
+    text-shadow: 0 1px 0 rgba(255, 248, 225, .35);
+}
+
+.main-content h1:hover,
+.main-content h2:hover,
+.section-title:hover {
+    text-shadow:
+        0 0 8px rgba(209, 169, 101, .28),
+        0 0 18px rgba(209, 169, 101, .18);
+    transition: text-shadow 350ms ease;
+}
+
+/* NAVIGATION ANIMATION */
+
+.navigation {
+    transition:
+        box-shadow 350ms ease,
+        background-color 350ms ease,
+        padding 350ms ease;
+}
+
+.navigation.is-scrolled {
+    box-shadow: 0 8px 24px rgba(35, 22, 15, .24);
+}
+
+.navigation a {
+    position: relative;
+    transition: color 250ms ease, text-shadow 250ms ease;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #d7bd8e;
+    box-shadow: 0 0 8px rgba(215, 189, 142, .55);
+    transform: translateX(-50%);
+    transition: width 300ms ease;
+}
+
+.navigation a:hover::after,
+.navigation a:focus-visible::after {
+    width: 75%;
+}
+
+/* 3D CARD EFFECT */
+
+.library-tilt {
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        translateY(0);
+    transform-style: preserve-3d;
+    transition:
+        transform 260ms ease,
+        box-shadow 300ms ease,
+        filter 300ms ease;
+    will-change: transform;
+}
+
+.library-tilt:hover {
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        translateY(-5px);
+    filter: brightness(1.025);
+}
+
+/* IMAGE HOVER EFFECT */
+
+.main-content img {
+    transition: filter 350ms ease, box-shadow 350ms ease;
+}
+
+.main-content img:hover {
+    filter: saturate(1.06) contrast(1.02);
+}
+
+/* FLOATING GOLD PARTICLES */
+
+.library-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: .72;
+}
+
+/* CUSTOM GOLD CURSOR */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body,
+    body a,
+    body button,
+    body input,
+    body textarea,
+    body select {
+        cursor: none;
+    }
+
+    .library-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10001;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(215, 189, 142, .9);
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        background: rgba(215, 189, 142, .035);
+        box-shadow: 0 0 12px rgba(177, 138, 83, .18);
+        transition:
+            width 220ms ease,
+            height 220ms ease,
+            opacity 180ms ease,
+            background 220ms ease,
+            border-color 220ms ease,
+            box-shadow 220ms ease;
+    }
+
+    .library-cursor.cursor-visible {
+        opacity: 1;
+    }
+
+    .library-cursor-dot {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #d7bd8e;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 8px rgba(215, 189, 142, .7);
+    }
+
+    .library-cursor.cursor-hover {
+        width: 48px;
+        height: 48px;
+        border-color: rgba(231, 204, 154, 1);
+        background: rgba(215, 189, 142, .12);
+        box-shadow: 0 0 18px rgba(177, 138, 83, .34);
+    }
+
+    .library-cursor.cursor-click {
+        width: 27px;
+        height: 27px;
+        background: rgba(215, 189, 142, .22);
+    }
+}
+
+/* BACK TO TOP BUTTON */
+
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9002;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(215, 189, 142, .8);
+    border-radius: 50%;
+    background: #513526;
+    color: #fff4df;
+    font-size: 23px;
+    line-height: 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    box-shadow: 0 6px 18px rgba(48, 32, 25, .25);
+    transition:
+        opacity 250ms ease,
+        visibility 250ms ease,
+        transform 250ms ease,
+        background 250ms ease,
+        box-shadow 250ms ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    background: #76543b;
+    box-shadow: 0 0 18px rgba(177, 138, 83, .4);
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .library-motion-ready .scroll-reveal,
+    .library-motion-ready .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    .library-banner-entrance,
+    .library-heading-entrance {
+        animation: none;
+    }
+
+    .library-particles,
+    .library-cursor {
+        display: none !important;
+    }
+
+    .library-tilt,
+    .library-tilt:hover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Disable custom cursor on touch devices */
+
+@media (hover: none), (pointer: coarse) {
+
+    .library-cursor {
+        display: none !important;
+    }
+
+    body,
+    body a,
+    body button,
+    body input,
+    body textarea,
+    body select {
+        cursor: auto;
+    }
+}
+
+/* DECORATIVE LIBRARY FOOTER */
+
+.footer {
+    background: linear-gradient(rgba(48, 32, 25, 0.97), rgba(48, 32, 25, 0.97));
+    color: #eee3d0;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 50px;
+    border-top: 2px solid #b18a53;
+    box-shadow: 0 -5px 20px rgba(48, 32, 25, 0.15);
+}
+
+.footer h3 {
+    color: #d7bd8e;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.footer p {
+    color: #eee3d0;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 7px 0;
+}
+
+.footer-decoration {
+    color: #b18a53;
+    font-size: 19px;
+    letter-spacing: 4px;
+    margin: 10px 0;
+}
+
+.footer-quote {
+    color: #d7bd8e !important;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px !important;
+}
+
+.footer-divider {
+    width: 100px;
+    height: 1px;
+    background: #b18a53;
+    margin: 20px auto;
+}
+
+.footer-copyright {
+    font-size: 12px !important;
+    color: #d7bd8e !important;
+}
+
+.footer-browser {
+    font-size: 11px !important;
+    color: #bda889 !important;
+}
+
+.footer h3:hover {
+    text-shadow: 0 0 8px rgba(215, 189, 142, 0.6);
+    transition: text-shadow 0.3s ease;
+}
+
+.footer-decoration:hover {
+    letter-spacing: 7px;
+    transition: letter-spacing 0.4s ease;
+}
+
+/* =========================================================
+   21. VINTAGE STORYBOOK DESIGN UPGRADE
+   ========================================================= */
+
+/* 1. STORYBOOK COLOUR PALETTE */
+
+:root {
+    --wood-dark: #291a14;
+    --wood: #493021;
+    --wood-light: #765239;
+    --gold: #aa8045;
+    --gold-light: #d9bd88;
+    --cream: #f5ead6;
+    --paper: #fff9ec;
+    --beige: #e9d9bd;
+    --ink: #38261c;
+    --muted: #80694f;
+    --line: #d5bd96;
+    --shadow: 0 12px 30px rgba(47, 29, 18, .15);
+}
+
+/* 2. PAGE BACKGROUND */
+
+body {
+    color: var(--ink);
+    background-color: #d8c4a3;
+    background-image:
+        linear-gradient(rgba(232, 216, 188, .24), rgba(232, 216, 188, .24)),
+        url("images/library theme.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* 3. TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+    color: #493021;
+    text-shadow: 1px 1px 0 #fff8e9, 2px 3px 5px rgba(75, 48, 28, .15);
+    letter-spacing: 1.2px;
+}
+
+h2 {
+    color: #68462e;
+}
+
+h3 {
+    color: #795537;
+}
+
+p {
+    color: #594330;
+}
+
+/* 4. HEADER — ANTIQUE BOOK COVER */
+
+.website-header {
+    background: radial-gradient(ellipse at center, #826044 0%, #60432e 48%, #302016 100%);
+    border-bottom: 5px double #c29a5d;
+    box-shadow: 0 7px 22px rgba(35, 20, 12, .32), inset 0 -8px 15px rgba(0, 0, 0, .12);
+}
+
+.website-header::before {
+    content: "❦";
+    top: 18px;
+    left: 4%;
+    font-size: 38px;
+    color: #e0c18c;
+    opacity: .7;
+}
+
+.website-header::after {
+    content: "❦";
+    right: 4%;
+    bottom: 15px;
+    font-size: 38px;
+    color: #e0c18c;
+    opacity: .7;
+}
+
+/* 5. NAVIGATION — ORNAMENTED WOOD */
+
+.navigation {
+    background: linear-gradient(180deg, #76543a 0%, #503625 48%, #382319 100%);
+    border-top: 1px solid rgba(235, 207, 157, .3);
+    border-bottom: 3px double #c49a5d;
+    box-shadow: 0 5px 16px rgba(37, 23, 14, .28), inset 0 1px rgba(255, 238, 204, .13);
+}
+
+.navigation a {
+    color: #f8edda;
+    letter-spacing: .6px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+.navigation a:hover,
+.navigation a:focus {
+    color: #ffe0a5;
+    background: linear-gradient(135deg, rgba(225, 192, 133, .16), rgba(255, 255, 255, .04));
+    border-color: #d5b477;
+    box-shadow: inset 0 0 8px rgba(235, 207, 157, .1), 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+/* 6. MAIN CONTENT — PARCHMENT PAGE */
+
+.main-content {
+    background: linear-gradient(135deg, rgba(255, 251, 240, .98), rgba(244, 232, 210, .98));
+    border: 2px solid #c5a779;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px rgba(47, 29, 18, .19), inset 0 0 0 5px rgba(255, 255, 255, .38), inset 0 0 30px rgba(161, 119, 66, .08);
+}
+
+.main-content::before {
+    border: 1px solid #d6bd94;
+    border-radius: 3px;
+}
+
+/* 7. MAIN PAGE TITLE DECORATION */
+
+.main-content h1 {
+    position: relative;
+    padding-bottom: 17px;
+}
+
+.main-content h1::after {
+    content: "❧  ✦  ❧";
+    display: block;
+    margin-top: 9px;
+    color: #aa8045;
+    font-size: 17px;
+    letter-spacing: 5px;
+    text-shadow: none;
+}
+
+/* 8. WELCOME TEXT — STORYBOOK INTRODUCTION */
+
+.welcome-text {
+    color: #5b422c;
+    background: linear-gradient(120deg, #ead8b8, #f8efdf 48%, #ead8b8);
+    border: 1px solid #d0b58a;
+    border-left: 5px solid #a77a40;
+    border-radius: 3px;
+    box-shadow: inset 0 0 15px rgba(143, 103, 54, .08), 0 4px 10px rgba(72, 47, 27, .07);
+}
+
+/* 9. SECTION BOXES — LAYERED PAPER */
+
+.about-box,
+.education-card,
+.hobby-section {
+    background: linear-gradient(145deg, #fffaf0, #f8efdf);
+    border: 1px solid #d2b991;
+    border-radius: 4px;
+    box-shadow: 0 5px 14px rgba(66, 43, 25, .08), inset 0 0 0 3px rgba(255, 255, 255, .5);
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.about-box:hover,
+.education-card:hover,
+.hobby-section:hover {
+    border-color: #b58a50;
+    box-shadow: 0 8px 20px rgba(66, 43, 25, .13), inset 0 0 0 3px rgba(255, 255, 255, .55);
+}
+
+/* 10. SECTION TITLES — DECORATIVE BOOK CHAPTERS */
+
+.section-title {
+    color: #563a27;
+    border-bottom: 2px solid #d4bd96;
+    position: relative;
+}
+
+.section-title::after {
+    content: " ❦";
+    color: #aa8045;
+    font-size: 17px;
+}
+
+.section-title::before {
+    content: "✦";
+    color: #b18a53;
+    font-size: 11px;
+    margin-right: 7px;
+}
+
+/* 11. PROFILE SECTION — ANTIQUE FRAME */
+
+.profile-section {
+    background: linear-gradient(135deg, #ead9bb, #f8efdf);
+    border: 2px solid #c8aa7b;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .35), 0 5px 13px rgba(60, 40, 25, .09);
+}
+
+.profile-image img {
+    border: 5px solid #f5e7ce;
+    box-shadow: 0 0 0 2px #ad814b, 0 5px 15px rgba(0, 0, 0, .2);
+}
+
+/* 12. BUTTONS — VINTAGE BOOKMARK STYLE */
+
+.read-more,
+.button,
+.slider-navigation a,
+.back-home a {
+    background: linear-gradient(135deg, #82603e, #493021);
+    border: 1px solid #c49a5d;
+    border-radius: 3px;
+    box-shadow: inset 0 1px rgba(255, 255, 255, .16), 0 4px 9px rgba(50, 31, 17, .17);
+}
+
+.read-more:hover,
+.button:hover,
+.slider-navigation a:hover,
+.back-home a:hover {
+    color: #ffe2a9;
+    background: linear-gradient(135deg, #60432c, #302016);
+    box-shadow: 0 6px 14px rgba(50, 31, 17, .23);
+}
+
+/* 13. GENERAL IMAGE FRAMES */
+
+.content-image {
+    padding: 5px;
+    background: #fff9ed;
+    border: 2px solid #c9ad7e;
+    border-radius: 3px;
+    box-shadow: 0 5px 13px rgba(60, 40, 25, .16), inset 0 0 0 2px #f1e4cd;
+}
+
+/* 14. TABLES — OLD LIBRARY RECORDS */
+
+table,
+.about-table {
+    background: #fff9ed;
+    border: 1px solid #cbb38c;
+}
+
+th, td {
+    border: 1px solid #d8c5a5;
+}
+
+th {
+    color: #fff4df;
+    background: linear-gradient(135deg, #79583b, #493021);
+}
+
+td {
+    color: #493526;
+}
+
+tr:nth-child(even) td {
+    background: #f1e5d0;
+}
+
+tr:hover td {
+    background: #ead8b9;
+}
+
+/* 15. CARDS — DECORATIVE STORYBOOK PANELS */
+
+.link-card,
+.card,
+.hobby-card,
+.reading-card,
+.drawing-card,
+.gallery-item {
+    position: relative;
+    background: linear-gradient(145deg, #fffdf6, #f6ecd9);
+    border: 1px solid #d1b991;
+    border-top: 3px solid #b18a53;
+    border-radius: 4px;
+    box-shadow: 0 5px 13px rgba(64, 41, 23, .09), inset 0 0 0 3px rgba(255, 255, 255, .45);
+}
+
+.link-card:hover,
+.card:hover,
+.hobby-card:hover,
+.reading-card:hover,
+.drawing-card:hover,
+.gallery-item:hover {
+    border-color: #b18a53;
+    box-shadow: 0 10px 22px rgba(64, 41, 23, .16), inset 0 0 0 3px rgba(255, 255, 255, .5);
+}
+
+.link-card h3,
+.hobby-card h3,
+.reading-card h3,
+.drawing-card h3 {
+    color: #68462e;
+}
+
+.link-card p,
+.hobby-card p,
+.reading-card p,
+.drawing-card p {
+    color: #70583f;
+}
+
+/* 16. IMAGE FRAMES — ANTIQUE PRINTS */
+
+.hobby-card img,
+.reading-card img,
+.drawing-card img,
+.hobby-example img,
+.drawing-gallery img,
+.game-grid img,
+.music-grid img,
+.anime-grid img,
+.reading-grid img {
+    background: #eee1ca;
+    border: 2px solid #cdb48b;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 3px rgba(255, 250, 237, .5), 0 3px 8px rgba(60, 40, 25, .08);
+}
+
+/* 17. EDUCATION SLIDESHOW — DECORATIVE PAPER FRAME */
+
+.education-slider {
+    background: linear-gradient(135deg, #e8d7b9, #f5ead7);
+    border: 2px solid #c6a779;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .4), 0 4px 12px rgba(60, 40, 25, .08);
+}
+
+.education-slide {
+    background: linear-gradient(145deg, #fffdf6, #f7eddb);
+    border: 1px solid #d2b991;
+    border-radius: 3px;
+}
+
+.education-photo {
+    background: #e9dbc2;
+    border: 2px solid #c4a77a;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .4);
+}
+
+.education-logo {
+    background: #fffaf0;
+    border: 2px solid #c6a779;
+    box-shadow: 0 3px 9px rgba(60, 40, 25, .1);
+}
+
+.slider-navigation span {
+    color: #765239;
+}
+
+/* 18. FAMILY PAGE — PHOTO FRAMES */
+
+.Father img,
+.Mother img,
+.Oldest.Sister img,
+.Second.Sister img,
+.Brother img {
+    background: #f4e8d3;
+    border: 4px solid #c6a779;
+    border-radius: 3px;
+    box-shadow: 0 4px 11px rgba(55, 35, 20, .15), inset 0 0 0 2px rgba(255, 255, 255, .5);
+}
+
+.Family.picture img {
+    background: #f4e8d3;
+    border: 4px solid #c6a779;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(55, 35, 20, .14), inset 0 0 0 2px rgba(255, 255, 255, .45);
+}
+
+/* 19. FRIENDS PAGE — ROUND PORTRAIT FRAMES
+   ANIS ADDED HERE TOO */
+
+.Nina img,
+.Shu img,
+.Amani img,
+.Nadhirah img,
+.Anis img {
+    border: 4px solid #c6a779;
+    box-shadow:
+        0 0 0 3px #f8efdf,
+        0 4px 12px rgba(55, 35, 20, .17);
+}
+
+/* 20. HOBBY DECORATIONS */
+
+.hobby-decoration {
+    color: #a77b42;
+    text-shadow: 0 1px 0 #fff5e2;
+}
+
+.hobby-example {
+    background: linear-gradient(135deg, #efe1c8, #faf2e3);
+    border: 1px solid #d5bd96;
+    border-radius: 4px;
+    box-shadow: inset 0 0 12px rgba(140, 100, 55, .06);
+}
+
+.reading-category {
+    background: linear-gradient(135deg, #eee0c7, #f8efdf);
+    border: 1px solid #cdb48b;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+.reading-category > h3 {
+    color: #68462e;
+}
+
+/* 21. GALLERY — VINTAGE PHOTO ALBUM */
+
+.gallery img {
+    background: #f5ead6;
+    border: 2px solid #c6a779;
+    border-radius: 3px;
+    box-shadow: 0 4px 10px rgba(60, 40, 25, .1);
+}
+
+.gallery-item img {
+    background: #f5ead6;
+    border: 2px solid #c6a779;
+    border-radius: 3px;
+}
+
+.gallery img:hover {
+    border-color: #a77b42;
+    box-shadow: 0 7px 15px rgba(60, 40, 25, .16);
+}
+
+.gallery-item p {
+    color: #765239;
+}
+
+/* 22. FOOTER — END OF THE STORYBOOK */
+
+.footer {
+    background: linear-gradient(135deg, #5b3d29, #302016 55%, #4b3020);
+    border-top: 5px double #c49a5d;
+    box-shadow: 0 -6px 20px rgba(43, 27, 16, .2), inset 0 5px 15px rgba(255, 225, 177, .04);
+}
+
+.footer h3 {
+    color: #ead2a6;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .3);
+}
+
+.footer p {
+    color: #eadcc5;
+}
+
+.footer a {
+    color: #e3c18b;
+}
+
+.footer-decoration {
+    color: #d0a76a;
+    text-shadow: 0 0 8px rgba(215, 189, 142, .2);
+}
+
+.footer-quote {
+    color: #e5c99a !important;
+}
+
+/* 23. BACK TO TOP — ANTIQUE GOLD BUTTON */
+
+#backToTop {
+    color: #fff2d8;
+    background: linear-gradient(145deg, #80603e, #39251a);
+    border: 2px solid #c49a5d;
+    box-shadow: 0 5px 15px rgba(40, 25, 15, .25), inset 0 1px rgba(255, 255, 255, .18);
+}
+
+#backToTop:hover {
+    color: #ffe2a9;
+    background: linear-gradient(145deg, #987348, #493021);
+    box-shadow: 0 0 17px rgba(177, 138, 83, .4);
+}
+
+/* 24. CUSTOM CURSOR — MATCH THE GOLD DETAILS */
+
+.library-cursor {
+    border-color: rgba(217, 189, 136, .9);
+    box-shadow: 0 0 13px rgba(177, 138, 83, .25);
+}
+
+.library-cursor-dot {
+    background: #e1c18b;
+}
+
+/* 25. TABLET AND MOBILE SAFETY */
+
+@media screen and (max-width: 800px) {
+    .main-content {
+        box-shadow: 0 10px 25px rgba(47, 29, 18, .16), inset 0 0 0 3px rgba(255, 255, 255, .3);
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .main-content {
+        border-radius: 4px;
+    }
+
+    .website-header::before,
+    .website-header::after {
+        display: none;
+    }
+}
+
+/* 26. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =================================================
+   ANTIQUE STORYBOOK MUSIC BOX
+================================================= */
+
+.library-music-player {
+    position: relative;
+    isolation: isolate;
+    width: min(650px, 92%);
+    margin: 25px auto;
+    padding: 25px;
+    text-align: center;
+    overflow: hidden;
+    color: #39291f;
+    background: linear-gradient(145deg, #6c4930, #39251b 45%, #62432e);
+    border: 3px solid #b18a53;
+    border-radius: 9px;
+    box-shadow: 0 9px 22px rgba(35, 22, 15, .25), inset 0 0 0 2px rgba(215, 189, 142, .35), inset 0 0 15px rgba(0, 0, 0, .35);
+}
+
+.library-music-player::before {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    inset: 10px;
+    background: linear-gradient(135deg, #f8efd9, #e8d5b3, #f5e9d1);
+    border: 1px solid #c5a16a;
+    border-radius: 5px;
+    box-shadow: inset 0 0 18px rgba(116, 79, 43, .12);
+}
+
+.library-music-player::after {
+    position: absolute;
+    content: "✧";
+    top: 12px;
+    right: 17px;
+    color: #a9824f;
+    font-size: 24px;
+    pointer-events: none;
+}
+
+.music-top-decoration {
+    color: #a9824f;
+    font-size: 25px;
+    letter-spacing: 7px;
+    margin-bottom: 8px;
+}
+
+.music-heading {
+    margin-bottom: 20px;
+}
+
+.music-small-title {
+    display: block;
+    color: #927044;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.music-heading h3 {
+    margin: 8px 0;
+    color: #513526;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.music-heading p {
+    margin: 5px 0;
+    color: #786653;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 14px 17px;
+    background: linear-gradient(135deg, #513526, #302019);
+    border: 2px solid #b18a53;
+    border-radius: 7px;
+    box-shadow: 0 5px 12px rgba(48, 32, 25, .2), inset 0 0 0 1px rgba(215, 189, 142, .2);
+}
+
+.music-play-button {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    color: #fff1d6;
+    font-size: 20px;
+    background: linear-gradient(145deg, #a9824f, #6b492d);
+    border: 2px solid #dfc28e;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .25), inset 0 1px 3px rgba(255, 255, 255, .2);
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.music-play-button:hover:not(:disabled) {
+    background: #b18a53;
+    transform: scale(1.08);
+    box-shadow: 0 0 13px rgba(215, 189, 142, .45);
+}
+
+.music-play-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.music-track-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    text-align: left;
+}
+
+.music-track-name {
+    color: #f6e8cb;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.music-track-artist {
+    margin-top: 4px;
+    color: #d7bd8e;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.music-note {
+    color: #d7bd8e;
+    font-size: 28px;
+    animation: musicNoteFloat 3s ease-in-out infinite;
+}
+
+@keyframes musicNoteFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.music-progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+    margin: 17px auto 10px;
+    color: #76543b;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-progress {
+    flex: 1;
+    min-width: 0;
+    height: 5px;
+    accent-color: #906a3f;
+    cursor: pointer;
+}
+
+.music-volume-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 270px;
+    margin: 12px auto;
+}
+
+.volume-symbol {
+    color: #906a3f;
+    font-size: 18px;
+}
+
+.music-volume {
+    flex: 1;
+    min-width: 0;
+    height: 4px;
+    accent-color: #906a3f;
+    cursor: pointer;
+}
+
+.volume-label {
+    color: #80613f;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.music-bottom-decoration {
+    margin-top: 16px;
+    color: #a9824f;
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+.music-quote {
+    margin: 8px 0 0;
+    color: #80613f;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.library-music-player {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.library-music-player:hover {
+    box-shadow: 0 12px 27px rgba(35, 22, 15, .28), inset 0 0 0 2px rgba(215, 189, 142, .45), inset 0 0 15px rgba(0, 0, 0, .35);
+}
+
+@media screen and (max-width: 520px) {
+    .library-music-player {
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .music-heading h3 {
+        font-size: 19px;
+    }
+
+    .music-small-title {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .music-controls {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .music-play-button {
+        flex-basis: 43px;
+        width: 43px;
+        height: 43px;
+    }
+
+    .music-track-name {
+        font-size: 13px;
+    }
+
+    .music-track-artist {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-note {
+        animation: none;
+    }
+
+    .library-music-player,
+    .music-play-button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   VINTAGE STORYBOOK ENTRANCE SCREEN
+========================================= */
+
+.library-entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-y: auto;
+    background:
+        linear-gradient(rgba(35, 22, 15, 0.82), rgba(35, 22, 15, 0.90)),
+        url("images/library theme.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.library-entrance.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.entrance-book {
+    width: 100%;
+    max-width: 620px;
+    padding: 55px 35px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff8e9, #e9d7b8);
+    border: 5px double #9c7747;
+    outline: 1px solid #d0b17b;
+    outline-offset: 8px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(133, 92, 45, 0.12);
+    animation: entranceAppear 1.2s ease;
+}
+
+.entrance-decoration {
+    color: #9b7544;
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.entrance-small-title {
+    color: #967044;
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+.entrance-book h1 {
+    color: #493021;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 20px 0;
+    text-shadow: 1px 2px 3px rgba(0,0,0,0.12);
+}
+
+.entrance-divider {
+    width: 65%;
+    height: 1px;
+    background: #b18a53;
+    margin: 25px auto;
+}
+
+.entrance-description {
+    color: #71583e;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 420px;
+    margin: auto;
+}
+
+.entrance-book-icon {
+    font-size: 42px;
+    margin: 25px 0;
+}
+
+.enter-library-button {
+    display: block;
+    margin: 25px auto;
+    padding: 15px 30px;
+    background: #493021;
+    color: #fff2d9;
+    border: 2px solid #b18a53;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.enter-library-button:hover {
+    background: #76543b;
+    color: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(48, 32, 25, 0.25);
+}
+
+.entrance-music-note {
+    color: #987448;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+@keyframes entranceAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .entrance-book {
+        padding: 40px 20px;
+    }
+
+    .entrance-description {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entrance-book {
+        animation: none;
+    }
+
+    .library-entrance {
+        transition: none;
+    }
+}
+
+/* FIX MOUSE CURSOR ON LIBRARY ENTRANCE */
+
+.library-entrance,
+.library-entrance * {
+    cursor: auto !important;
+}
+
+.library-entrance button {
+    cursor: pointer !important;
+}
+
+/* ABOUT ME VIDEO - VINTAGE STORYBOOK */
+
+.about-video-section {
+    text-align: center;
+    margin: 35px auto;
+}
+
+.about-video-section p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.about-video-frame {
+    max-width: 550px;
+    width: 85%;
+    margin: 25px auto;
+    padding: 10px;
+    background: #493021;
+    border: 4px double #b18a53;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.about-video-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #d7bd8e;
+    background: #21170f;
+}
+
+@media screen and (max-width: 600px) {
+    .about-video-frame {
+        width: 95%;
+        padding: 7px;
+    }
+}
